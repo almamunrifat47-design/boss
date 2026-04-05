@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TAJIM BOSS</title>
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#predictionBox {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(10, 10, 25, 0.9);
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    width: 180px;
+    text-align: center;
+    z-index: 99999;
+}
+</style>
+</head>
+
+<body>
+
+<iframe src="https://www.dkwin.asia/#/register?invitationCode=71231100189"></iframe>
+
+<div id="predictionBox">
+    <div id="predictionUI">
+        <h3>TAJIM BOSS</h3>
+        <div id="bsText">BIG</div>
+        <div id="bdTime">--:--:--</div>
+        <div id="timer">Next: 00:00</div>
+    </div>
+</div>
+
+<script>
+let currentPrediction = "BIG";
+
+function generatePrediction() {
+    return Math.random() < 0.5 ? "BIG" : "SMALL";
+}
+
+function getBDTime() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const bdTime = new Date(utc + (6 * 3600000));
+
+    return bdTime.toLocaleTimeString();
+}
+
+function updateUI() {
+    document.getElementById("bsText").innerText = currentPrediction;
+}
+
+function updateTimer() {
+    document.getElementById("bdTime").innerText = getBDTime();
+
+    const seconds = new Date().getSeconds();
+    const remaining = 30 - (seconds % 30);
+
+    document.getElementById("timer").innerText = "Next: 00:" + String(remaining).padStart(2, '0');
+
+    if (seconds % 30 === 0) {
+        currentPrediction = generatePrediction();
+        updateUI();
+    }
+}
+
+// AUTO START (No Login)
+window.onload = function() {
+    updateUI();
+    setInterval(updateTimer, 1000);
+};
+</script>
+
+</body>
+</html>
